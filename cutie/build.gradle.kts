@@ -97,4 +97,14 @@ publishing {
             }
         }
     }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/cuti-e/android-sdk")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR") ?: "cuti-e"
+                password = System.getenv("GITHUB_TOKEN") ?: ""
+            }
+        }
+    }
 }
